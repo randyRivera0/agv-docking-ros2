@@ -1,0 +1,40 @@
+# Parametros del sistema de guiado. Los limites de velocidad por carril se pueden cambiar en caliente:
+#   ros2 param set /docking_action_server active_lane L2
+#   ros2 param set /docking_action_server lane_speed_limits_mps "[4.0, 2.5, 2.0]"
+lidar_simulator:
+  ros__parameters:
+    start_distance_m: 25.0
+    lidar_range_m: 30.0
+    lidar_rate_hz: 10.0
+    noise_sigma_m: 0.01
+    seed: 42
+    intruder_world_x_m: -10.0
+    intruder_trigger_distance_m: 22.0
+    intruder_duration_s: 6.0
+
+proximity_processor:
+  ros__parameters:
+    corridor_half_width_m: 1.5
+    max_range_m: 30.0
+    warning_distance_m: 15.0
+    stop_distance_m: 3.0
+
+docking_action_server:
+  ros__parameters:
+    lane_ids: ["L1", "L2", "L3"]
+    lane_speed_limits_mps: [4.0, 3.0, 2.0]   # limite permitido en cada carril de transferencia
+    global_speed_ceiling_mps: 8.0            # tope duro: se rechazan limites mayores
+    docking_zone_m: 5.0
+    docking_speed_limit_mps: 0.30
+    warning_speed_factor: 0.5
+    profile_decel_mps2: 0.5
+    max_accel_mps2: 1.0
+    max_decel_mps2: 1.5
+    emergency_decel_mps2: 4.0
+    default_tolerance_m: 0.005
+    obstacle_timeout_s: 15.0
+    sensor_timeout_s: 1.0
+
+console_monitor:
+  ros__parameters:
+    period_s: 1.0

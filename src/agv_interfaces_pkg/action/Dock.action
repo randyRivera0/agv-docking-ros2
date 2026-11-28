@@ -1,0 +1,16 @@
+# Maniobra final de acoplamiento milimetrico bajo la grua portico.
+
+# Goal
+float64 target_gap_m       # distancia final deseada respecto a la marca de acoplamiento (m)
+float64 tolerance_m        # tolerancia de parada (m); 0 = usar la del parametro del servidor
+---
+# Result
+bool success
+float64 final_error_m      # distancia que faltaba respecto al objetivo al terminar (m)
+string message
+---
+# Feedback
+float64 distance_remaining_m   # submetrico: se muestra hasta el milimetro
+float64 current_speed_mps
+float64 speed_limit_mps        # limite efectivo (carril / zona de acoplamiento / advertencia)
+string phase                   # APROXIMACION | ACOPLAMIENTO | DETENIDO_SEGURIDAD
